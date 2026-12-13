@@ -1,15 +1,16 @@
 import { useCallback, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { AppMessages } from "../context/langContextInstance";
+import { profileData } from "../data/portfolioData";
 import {
   ContactFormErrors,
   ContactFormStatus,
   ContactFormValues,
 } from "../types/portfolio";
 
-const EMAILJS_SERVICE_ID = "service_gevcm95";
-const EMAILJS_TEMPLATE_ID = "template_9u991ve";
-const EMAILJS_PUBLIC_KEY = "WcDrvFzS70xJ5uc-T";
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as
+  | string
+  | undefined;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const INITIAL_VALUES: ContactFormValues = {
   user_name: "",
@@ -24,7 +25,9 @@ const PHONE_REGEX = /^[+\d\s()-]{7,18}$/;
 
 export function useContactForm(messages: AppMessages["contact"]) {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
-  const [touched, setTouched] = useState<Partial<Record<keyof ContactFormValues, boolean>>>({});
+  const [touched, setTouched] = useState<
+    Partial<Record<keyof ContactFormValues, boolean>>
+  >({});
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [status, setStatus] = useState<ContactFormStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -37,11 +40,17 @@ export function useContactForm(messages: AppMessages["contact"]) {
         case "user_name":
           return trimmed.length < 2 ? messages.errors.nameRequired : undefined;
         case "user_phone":
-          return !PHONE_REGEX.test(trimmed) ? messages.errors.phoneInvalid : undefined;
+          return !PHONE_REGEX.test(trimmed)
+            ? messages.errors.phoneInvalid
+            : undefined;
         case "user_email":
-          return !EMAIL_REGEX.test(trimmed) ? messages.errors.emailInvalid : undefined;
+          return !EMAIL_REGEX.test(trimmed)
+            ? messages.errors.emailInvalid
+            : undefined;
         case "message":
-          return trimmed.length < 10 ? messages.errors.messageRequired : undefined;
+          return trimmed.length < 10
+            ? messages.errors.messageRequired
+            : undefined;
         default:
           return undefined;
       }
@@ -52,10 +61,12 @@ export function useContactForm(messages: AppMessages["contact"]) {
   const validateAll = useCallback(
     (formValues: ContactFormValues): ContactFormErrors => {
       const nextErrors: ContactFormErrors = {};
-      (["user_name", "user_phone", "user_email", "message"] as const).forEach((field) => {
-        const err = validateField(field, formValues[field]);
-        if (err) nextErrors[field] = err;
-      });
+      (["user_name", "user_phone", "user_email", "message"] as const).forEach(
+        (field) => {
+          const err = validateField(field, formValues[field]);
+          if (err) nextErrors[field] = err;
+        }
+      );
       return nextErrors;
     },
     [validateField]
@@ -128,24 +139,48 @@ export function useContactForm(messages: AppMessages["contact"]) {
       setFeedback(null);
 
       try {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            user_name: values.user_name.trim(),
-            user_phone: values.user_phone.trim(),
-            user_email: values.user_email.trim(),
-            message: values.message.trim(),
-          },
-          EMAILJS_PUBLIC_KEY
-        );
+        const senderName = values.user_name.trim();
+        const senderPhone = values.user_phone.trim();
+        const senderEmail = values.user_email.trim();
+        const senderMessage = values.message.trim();
+
+        if (WEB3FORMS_ACCESS_KEY) {
+          const response = await fetch(WEB3FORMS_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: `Portfolio Contact - ${senderName}`,
+              from_name: senderName,
+              name: senderName,
+              phone: senderPhone,
+              email: senderEmail,
+              message: senderMessage,
+            }),
+          });
+
+          const data = (await response.json()) as { success?: boolean };
+          if (!response.ok || !data.success) {
+            throw new Error(`Web3Forms error: HTTP ${response.status}`);
+          }
+        } else {
+          const subject = encodeURIComponent(`Portfolio Contact - ${senderName}`);
+          const body = encodeURIComponent(
+            `Name: ${senderName}\nPhone: ${senderPhone}\nEmail: ${senderEmail}\n\n${senderMessage}`
+          );
+          window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
+        }
 
         setStatus("success");
         setFeedback(messages.messageGood);
         setValues(INITIAL_VALUES);
         setTouched({});
         setErrors({});
-      } catch {
+      } catch (err) {
+        console.error("Contact form send failed:", err);
         setStatus("error");
         setFeedback(messages.messageBad);
       }
