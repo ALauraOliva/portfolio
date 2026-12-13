@@ -48,18 +48,28 @@
       transform: rotate(360deg);
     }
   }
-  img {
+  .home_photoFrame {
+    position: relative;
+    z-index: 1;
     width: 25rem;
     height: 25rem;
-    padding: 1rem;
-    object-fit: cover;
-    object-position: top;
     border-radius: 50%;
-    background: $primaryColor;
+    padding: 0.6rem;
+    background: rgba(242, 232, 213, 0.25);
+    box-shadow: 0 1.4rem 3.2rem rgba(12, 58, 77, 0.25);
     @include iphoneMini {
       width: 20rem;
       height: 20rem;
     }
+  }
+  .home_photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    display: block;
+    background: $primaryColor;
   }
 }
 .home_right {
@@ -72,8 +82,20 @@
   background-size: 2.6rem 2.6rem;
   z-index: 2;
   position: relative;
+  padding: 3rem 4rem;
+  box-sizing: border-box;
+  @include mobile {
+    padding: 4rem 3rem;
+  }
+  @include tablet {
+    padding: 4rem 4rem;
+  }
   .home_rightContainer {
     margin: auto;
+    width: 100%;
+    max-width: 72rem;
+    box-sizing: border-box;
+    padding-bottom: 4rem;
     input[type="checkbox"].toggle {
       position: absolute;
       opacity: 0;
@@ -83,8 +105,8 @@
     input[type="checkbox"].toggle + label {
       cursor: pointer;
       position: absolute;
-      top: calc(100% - 5.5rem);
-      left: calc(100% - 11rem);
+      bottom: 2rem;
+      right: 2.5rem;
       font-size: 2rem;
       display: flex;
       &::before {
@@ -130,11 +152,18 @@
       width: min-content;
       color: $primaryColor;
       font-weight: 800;
+      line-height: 1.05;
+      @include mobile {
+        font-size: 9.5rem;
+      }
     }
     h2 {
-      font-size: 2.35rem;
+      font-size: 2.2rem;
+      line-height: 1.4;
       font-weight: 500;
       color: $secondaryColor;
+      margin-top: 1.4rem;
+      max-width: 58rem;
     }
     ul {
       display: flex;
@@ -145,38 +174,47 @@
       list-style-type: none;
     }
 
-    tool-tip {
+    .tooltip-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-tooltip {
       position: absolute;
       z-index: 1;
       pointer-events: none;
       user-select: none;
       padding: 0.5rem 1rem;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 600;
       color: $secondaryColor;
       border-radius: 8px;
       top: 100%;
-      margin: 1rem 0 0 0;
-      left: 12.5%;
-      width: 70%;
+      margin-top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
       text-align: center;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
       background-color: $primaryColor;
     }
 
-    :has(> tool-tip) {
-      position: relative;
-    }
-    :has(> tool-tip):hover tool-tip {
+    .tooltip-wrapper:hover .custom-tooltip,
+    .tooltip-wrapper:focus-within .custom-tooltip {
       opacity: 1;
     }
 
     .home-react-icons {
-      height: 8rem;
-      width: 8rem;
+      height: 7.5rem;
+      width: 7.5rem;
       color: $secondaryColor;
+      transition: transform 0.2s ease, color 0.2s ease;
       &:hover {
-        transform: scale(1.2);
+        transform: scale(1.15);
+        color: $primaryColor;
       }
     }
   }

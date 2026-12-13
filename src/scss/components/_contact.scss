@@ -6,6 +6,9 @@
   justify-content: center;
   align-items: center;
   position: relative;
+  padding: 2rem;
+  box-sizing: border-box;
+
   h1 {
     width: 100%;
     text-align: center;
@@ -13,96 +16,178 @@
     margin-bottom: 6rem;
     color: $thirdColor;
     font-size: 12rem;
+    @include mobile {
+      font-size: 11rem;
+      line-height: 8.5rem;
+      margin-bottom: 4.5rem;
+    }
   }
+
   form {
     width: 50%;
+    position: relative;
+    @include mobile {
+      width: 68%;
+    }
+    @include tablet {
+      width: 65%;
+    }
+
+    .contact_honeypot {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 2rem;
+      @include mobile {
+        gap: 1.2rem;
+      }
       .contact_inputGroup {
-        flex-basis: 49%;
+        flex: 1;
+        width: 100%;
       }
     }
+
     .contact_inputGroup {
       position: relative;
-      margin-bottom: 4rem;
+      margin-bottom: 3.2rem;
+
       input,
       textarea {
         -webkit-appearance: none;
         appearance: none;
         width: 100%;
-        padding: 1rem;
+        padding: 1.2rem;
         outline: 0;
-        border: none;
+        border: 1px solid transparent;
+        border-radius: 6px;
         box-shadow: inset 5px 5px 9px #e8dfcc, inset -5px -5px 9px #fcf1de;
         color: $thirdColor;
         background: transparent;
         font-size: 1.5rem;
         box-sizing: border-box;
         resize: none;
+        transition: border-color 0.2s ease;
+
+        &[aria-invalid="true"] {
+          border-color: #c62828;
+        }
+
         &:focus ~ label,
-        &:valid ~ label {
-          top: -3rem;
-          font-size: 1.4rem;
+        &:not(:placeholder-shown) ~ label {
+          top: -2.4rem;
+          left: 0;
+          padding: 0 0.4rem;
+          font-size: 1.35rem;
         }
       }
+
       label {
         position: absolute;
         left: 0;
         top: 0;
-        padding: 1rem;
+        padding: 1.2rem;
         color: $thirdColor;
         font-variant: small-caps;
         cursor: text;
         font-size: 1.5rem;
-        transition: 0.2s;
+        transition: 0.2s ease;
         font-weight: 600;
+        pointer-events: none;
+      }
+
+      .contact_error {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #c62828;
       }
     }
+
     button {
-      padding: 1rem 0;
+      padding: 1.3rem 0;
       color: $secondaryColor;
       background-color: $thirdColor;
       border: none;
       border-radius: 1.5rem;
-      outline: none;
       width: 100%;
       font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background-color: darken($thirdColor, 5%);
+        transform: translateY(-2px);
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
     }
   }
-  .popup {
+
+  .contact_directEmail {
+    margin-top: 2rem;
+    font-size: 1.45rem;
+    color: rgba($thirdColor, 0.85);
+    text-align: center;
+
+    a {
+      color: $primaryColor;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+
+  .contact_toast {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    bottom: 2.5rem;
+    right: 2.5rem;
+    z-index: 20;
     display: flex;
-    justify-content: center;
     align-items: center;
-    z-index: 5;
-    .popup-content {
-      background-color: $secondaryColor;
-      padding: 3rem;
-      border-radius: 5px;
-      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
-      position: relative;
-      p {
-        font-size: 2rem;
-      }
-      .close {
-        position: absolute;
-        top: 0;
-        right: 10px;
-        font-size: 3rem;
-        cursor: pointer;
-      }
-      .close:hover {
-        color: red;
-      }
+    gap: 1.5rem;
+    padding: 1.4rem 2rem;
+    border-radius: 1rem;
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    max-width: min(90vw, 42rem);
+
+    p {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    &--success {
+      background-color: #1b6b4f;
+    }
+
+    &--error {
+      background-color: #b71c1c;
+    }
+
+    .contact_toastClose {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 2.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
     }
   }
 }

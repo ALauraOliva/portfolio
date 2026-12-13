@@ -1,181 +1,68 @@
 {
-  "home_subTitle": "Transform lines of code into unique web experiences.",
-
-  "about": {
-    "title": "about ME",
-    "p1": "Graduated in <span>Systems Engineering</span> , in search of exciting challenges in the field of Full Stack development, with a particular focus on the <span> Front-End</span>. I also possess strong skills in the <span> Back End</span>, which allows me to comprehend and tackle projects comprehensively, from user interface design to data management in the backend.",
-    "p2": "My goal is to contribute to the development of innovative and efficient technological solutions, leveraging my education and passion for delevopment to make an impact in the digital world.",
-    "subtitle1": "Technologies",
-    "subtitle2": "Studies & Experience",
-    "other": "Others"
+  "home": {
+    "roleTitle": "FULL STACK DEVELOPER",
+    "subtitle": "Transforming lines of code into scalable, offline-first web experiences.",
+    "linkedinLabel": "Visit Andrea Laura's LinkedIn profile",
+    "githubLabel": "Visit Andrea Laura's GitHub profile",
+    "cvLabel": "Download Andrea Laura's CV (PDF)",
+    "photoAlt": "Portrait of Andrea Laura, Full Stack Developer",
+    "langToggleLabel": "Switch language to Spanish"
   },
-
-  "timeLine": [
-    {
-      "img": "/static/svg/workIcon.svg",
-      "alt": "workIcon",
-      "year": "2024 - 2025",
-      "title": "Software Developer | CodeTogether",
-      "description": "Developed and designed web applications, migrating legacy code to modern architectures by applying SOLID principles and scalability best practices. Contributed to both frontend (React, Next.js, Redux, TypeScript, TailwindCSS) and backend development, while conducting testing with Cypress to ensure quality and stability. Created technical documentation for clients and collaborated with multidisciplinary remote teams, improving internal processes efficiency and enhancing user experience."
-    },
-    {
-      "img": "/static/svg/graduateIcon.svg",
-      "alt": "graduateIcon",
-      "year": "2023",
-      "title": "Full Stack Developer | soyHenry Bootcamp",
-      "description": "I participated in a web development bootcamp where I acquired the skills to become a Full Stack developer. During the program, I completed four comprehensive projects that covered both front-end and back-end development. Additionally, I gained valuable experience collaborating on group projects using the Scrum methodology for agile team management. I also had the opportunity to stand out by winning several web development-related competitions."
-    },
-    {
-      "img": "/static/svg/workIcon.svg",
-      "alt": "workIcon",
-      "year": "2022",
-      "title": "Development Analyst | Incalpaca",
-      "description": "I developed programs in Genexus according to business requirements, using MySQL for daily database queries and integrating results into effective solutions. I improved functionalities in existing programs to meet commercial demands and optimize performance in production. I designed comprehensive tests to validate the proper functioning of both new and existing programs in production, ensuring their effectiveness."
-    },
-    {
-      "img": "/static/svg/workIcon.svg",
-      "alt": "workIcon",
-      "year": "2021",
-      "title": "Analyst Programmer | De Larrobla & Asociados (DL&A)",
-      "description": "I developed programs using GeneXus, automating data exchange through SOAPUI, enhancing functionalities, and improving performance in existing programs. I also utilized AS400 for database queries. Furthermore, I provided detailed documentation of processes and enhancements in a software development environment for financial institutions, following the Scrum methodology and collaborating with international teams from various countries."
-    },
-    {
-      "img": "/static/svg/graduateIcon.svg",
-      "alt": "graduateIcon",
-      "year": "2017 - 2021",
-      "title": "Bachelor's Degree in Systems Engineering | Catholic University of Santa María.",
-      "description": "I received my academic education at the Universidad Católica de Santa María, where I graduated in Systems Engineering."
-    }
-  ],
-
-  "projects_title": "projects",
-
-  "project": [
-    {
-      "name": "GreenLand",
-      "date": "September - 2023",
-      "role": ["Front - End"],
-      "githubLink": "https://github.com/ALauraOliva/GreenLand",
-      "deployLink": "https://greenland-client.vercel.app/",
-      "img1": "/static/GreenLand1.webp",
-      "img2": "/static/GreenLand2.webp",
-      "tech": [
-        "React",
-        "Vite",
-        "CSS",
-        "HTML",
-        "Redux",
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Sequelize",
-        "Firebase",
-        "Mercado Pago",
-        "nodemailer"
-      ],
-      "role_name": "Role",
-      "stack": "Tech Stack",
-      "deploy": "Deploy",
-      "repository": "Repository",
-      "resume": "E-commerce platform that provides a comprehensive experience for both buyers and administrators. Users can log in or register using their Google account or create a new account directly on the website. The app includes features such as a wishlist, a shopping cart, and the option to make payments through MercadoPago. Furthermore, it offers two types of login: one for buyer users and another for administrators. Administrators have access to an exclusive dashboard where they can manage all products, edit them, and also view information about registered users, their purchases, and sales. Users have the ability to edit their profiles and change their passwords, in addition to being able to view the details of each product for sale. ",
-      "resume_part2": "In summary, the app offers a complete online shopping experience with additional features for efficient management, both for buyers and administrators."
-    },
-    {
-      "name": "Portfolio",
-      "date": "September - 2023",
-      "role": ["Front - End"],
-      "githubLink": "https://github.com/ALauraOliva/portfolio",
-      "deployLink": "https://github.com/ALauraOliva/portfolio",
-      "img1": "/static/portfolio1.webp",
-      "img2": "/static/portfolio2.webp",
-      "tech": [
-        "React",
-        "SASS",
-        "CSS",
-        "HTML",
-        "JavaScript",
-        "Vite",
-        "email.js"
-      ],
-      "role_name": "Role",
-      "stack": "Tech Stack",
-      "deploy": "Deploy",
-      "repository": "Repository",
-      "resume": "My portfolio is a reflection of my personality, skills, and creative perspective. It showcases my notable projects and demonstrates a commitment to using pure CSS for everything, including notifications, popups, animations, and more. Throughout its development, I adhered to the best practices to deliver a product with optimal performance and presentation.",
-      "resume_part2": "In essence, my portfolio encapsulates my professional journey, showcasing my personality, skills, creativity, and unwavering commitment to delivering excellence in web design and development."
-    },
-    {
-      "name": "Rick and Morty",
-      "date": "June - 2023",
-      "role": ["Front - End", "Back - End"],
-      "githubLink": "https://github.com/ALauraOliva/Rick-and-Morty",
-      "deployLink": "https://rick-and-morty-appp.netlify.app/",
-      "img1": "/static/rickandmorty1.webp",
-      "img2": "/static/rickandmorty2.webp",
-      "tech": [
-        "React",
-        "CSS",
-        "HTML",
-        "Redux",
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Sequelize",
-        "External API"
-      ],
-      "role_name": "Role",
-      "stack": "Tech Stack",
-      "deploy": "Deploy",
-      "repository": "Repository",
-      "resume": "Represents a significant milestone in my journey as a developer, as it marked my first venture into React. This Single Page Application (SPA) taps into the 'Rick and Morty' API, offering users a dynamic platform to search, filter, and sort characters from the show. Drawing inspiration from the series' vibrant color palette and thematic elements spanning across universes and space, I infused the app with the essence of the show itself. The app's features include robust filters for alphabetical sorting, both ascending and descending, as well as filtering by character race and gender. Users can delve into detailed character information, presented in an 'ID card' format for easy access. To enhance the user experience, character data is stored in a database. For simplicity, as my initial project, I implemented basic login functionality using a predefined email and password.",
-      "resume_part2": "In essence, my 'Rick and Morty' app is a testament to my growth as a developer and my ability to create engaging and visually appealing applications while delivering an exceptional user experience."
-    },
-    {
-      "name": "Pokedex",
-      "date": "June - 2023",
-      "role": ["Front - End", "Back - End"],
-      "githubLink": "https://github.com/ALauraOliva/Pokemon_App",
-      "deployLink": "https://pokedexappplication.netlify.app/",
-      "img1": "/static/pokemon1.webp",
-      "img2": "/static/pokemon2.webp",
-      "tech": [
-        "React",
-        "CSS",
-        "HTML",
-        "Redux",
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Sequelize",
-        "External API"
-      ],
-      "role_name": "Role",
-      "stack": "Tech Stack",
-      "deploy": "Deploy",
-      "repository": "Repository",
-      "resume": "My Pokémon app is a vibrant and engaging Single Page Application (SPA) inspired by the colorful world of the Pokémon series. It empowers users to explore, search, filter, and sort Pokémon based on their type and attack levels, all while accessing specific data through queries to a dedicated API. Drawing inspiration from the series' distinctive color palette, the app captures the essence of the Pokémon universe. It also offers a unique feature where users can design their own Pokémon, adding a creative and personal touch to the experience. To enhance user engagement and convenience, the app enables users to save their favorite Pokémon to a list, which is securely stored in a database. This feature ensures that users can revisit and interact with their selected Pokémon at any time.",
-      "resume_part2": "In summary, my Pokémon app is a tribute to the beloved franchise, offering fans and enthusiasts a dynamic and interactive platform to explore and create their own Pokémon while providing essential search and sorting functionalities."
-    }
-  ],
-
   "nav": {
     "home": "Home",
     "about": "About",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
-
+  "about": {
+    "title": "about ME",
+    "p1Lead": "B.Sc. in Systems Engineering",
+    "p1Body": "with 3+ years of experience building scalable web applications and enterprise systems across SaaS products, banking platforms, and offline-first architectures. Specialized in",
+    "p1Focus": "React, TypeScript, and Next.js",
+    "p1Tail": "with solid backend experience in .NET and Node.js.",
+    "p2": "I design clean, modular frontend architectures, reusable UI component libraries, and resilient data-sync workflows that deliver fast, reliable user experiences from interface to database.",
+    "techTitle": "Tools & Languages",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "databases": "Databases",
+      "tools": "Tools & DevOps"
+    },
+    "experienceTitle": "Work History & Education",
+    "currentBadge": "Current"
+  },
+  "projects": {
+    "title": "projects",
+    "roleLabel": "Role",
+    "stackLabel": "Tech Stack",
+    "deployLabel": "Live Demo",
+    "repositoryLabel": "GitHub Repo",
+    "privateRepoLabel": "Private / Production SaaS",
+    "viewDetailsLabel": "Overview",
+    "viewHighlightsLabel": "Architecture & Stack",
+    "otherProjectsTitle": "Other Projects",
+    "prevProject": "Previous project",
+    "nextProject": "Next project"
+  },
   "contact": {
-    "name": "Your Name",
     "title": "GET in TOUCH",
+    "subtitle": "Have a project in mind or looking for a Senior Frontend / Full Stack Developer? Send me a message or reach out directly.",
+    "name": "Your Name",
     "phone": "Phone No.",
     "email": "Email",
     "message": "Your Message",
-    "submit": "Submit",
-    "messageGood": "Thank you for your message!",
-    "messageBad": "I'm sorry, the message could not be sent."
+    "submit": "Send Message",
+    "submitting": "Sending...",
+    "messageGood": "Thank you! Your message has been sent successfully.",
+    "messageBad": "Sorry, the message could not be sent. Please try again or email me directly.",
+    "directEmailLabel": "Or email directly at",
+    "errors": {
+      "nameRequired": "Please enter your name (at least 2 characters).",
+      "phoneInvalid": "Please enter a valid phone number (7–15 digits).",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please enter a message (at least 10 characters)."
+    }
   }
 }
